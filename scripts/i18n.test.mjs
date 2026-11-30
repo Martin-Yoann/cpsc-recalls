@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { translator, message } from '../src/lib/i18n/translate.ts';
-import { normalizeLocale, browserLocale } from '../src/lib/i18n/locale.ts';
+import { normalizeLocale, browserLocale, publicLocale, isPublicContentLocaleEnabled } from '../src/lib/i18n/locale.ts';
 
 // Load the real mapping with its TS-only types removed; runtime translation is
 // still performed by the same catalogue module used by the application.
@@ -32,6 +32,20 @@ test('normalizes Spanish regions and uses English for unsupported languages', ()
   for (const code of ['es', 'es-ES', 'es-MX', 'ES_us']) assert.equal(normalizeLocale(code), 'es-US');
   for (const code of [undefined, 'en', 'en-GB', 'fr-FR', '../es']) assert.equal(normalizeLocale(code), 'en-US');
   assert.equal(browserLocale(), 'en-US');
+});
+
+test('public English-only rollout overrides old Spanish preferences without deleting authored translations', () => {
+  for (const code of ['es', 'es-US', 'es-MX', 'en-US', undefined]) assert.equal(publicLocale(code), 'en-US');
+  assert.equal(isPublicContentLocaleEnabled('es-US'), false);
+  assert.equal(isPublicContentLocaleEnabled('en-US'), true);
+  const previous = globalThis.document;
+  try {
+    globalThis.document = { cookie: 'koi_locale=es-US', documentElement: { lang: 'es' } };
+    assert.equal(browserLocale(), 'en-US');
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
 });
 
 test('stable identifiers translate without interpreting user or API text', () => {

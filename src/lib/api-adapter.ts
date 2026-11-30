@@ -12,6 +12,7 @@ import { getCampaign as apiGetCampaign } from '@/lib/api-client';
 import { mockCampaigns, getCampaignBySlug } from '@/data/mock-recalls';
 import { usableRecallEmail, usableRecallPhone } from '@/lib/recall-support';
 import { getI18n } from '@/lib/i18n/server';
+import { isPublicContentLocaleEnabled } from '@/lib/i18n/locale';
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
@@ -134,6 +135,7 @@ export const fetchCampaign = cache(async function fetchCampaign(
   if (!result.ok && (result.status === 404 || result.status === 400) && locale !== 'en-US') result = await apiGetCampaign(slug, 'en-US');
 
   if (result.ok) {
+    if (!isPublicContentLocaleEnabled(result.data.campaign.locale)) return { error: { status: 503 } };
     return { campaign: { ...campaignViewToCampaign(result.data.campaign), requestedLocale: locale } };
   }
 

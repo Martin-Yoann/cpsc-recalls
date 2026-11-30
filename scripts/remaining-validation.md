@@ -31,3 +31,7 @@ These are not reported as passed:
 - Legal and accessibility statements require approved text before their footer entries can be published.
 - Spanish recall/disposal business content remains subject to the previously requested content review. The language selector stays hidden.
 - Delivery to the designated mailbox passed; Gmail/Outlook, real mobile mail applications and cross-browser opening behavior have not all been tested.
+
+## English-only public rollout — 2026-11-30
+
+The public UI now resolves to English regardless of a Spanish browser preference, an old Spanish cookie or a Spanish query link. Campaign reads, claim submissions and verification-email requests use English. Spanish catalogues remain in source for later review. A task with only approved non-English disposal instructions displays English support guidance and withholds its instructions/actions, rather than mixing languages or inventing a translation.

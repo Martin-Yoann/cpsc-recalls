@@ -13,6 +13,7 @@ import { DisposalInstructions } from "@/components/consumer/disposal-instruction
 import { Button } from "@/components/ui/button";
 import { getDisposalTask, type DisposalTask } from "@/lib/api-client";
 import { resolveDisposalToken } from "@/lib/disposal-access";
+import { isPublicContentLocaleEnabled } from '@/lib/i18n/locale';
 
 /**
  * Loads one disposal task for its visitor.
@@ -120,6 +121,12 @@ function DisposalTaskContent({ taskId, supportContact }: Props) {
     );
   }
 
+  if (state.task.instruction && !isPublicContentLocaleEnabled(state.task.instruction.locale)) {
+    return <div role="status" className="space-y-3 rounded border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900">
+      <p>{t('content.englishInstructionsUnavailable')}</p>
+      {supportContact && <p>{t('ui.you.can.reach.us.at.e36472')} {supportContact}.</p>}
+    </div>;
+  }
   return (
     <div className="space-y-8">
       <DisposalInstructions task={state.task} supportContact={supportContact} />

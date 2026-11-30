@@ -7,6 +7,7 @@
 import type { paths, components } from "@/types/api";
 
 import { campaignTag } from "@/lib/cache-tags";
+import { publicLocale } from '@/lib/i18n/locale';
 
 // ── Convenience type aliases from generated paths ──
 
@@ -274,7 +275,7 @@ export async function getCampaign(
   locale = "en-US",
 ): Promise<ApiResult<GetCampaignOk>> {
   return fetchApi<GetCampaignOk>(
-    `/v1/recall-campaigns/${slug}?locale=${encodeURIComponent(locale)}`,
+    `/v1/recall-campaigns/${slug}?locale=${encodeURIComponent(publicLocale(locale))}`,
     {
       revalidateSeconds: CAMPAIGN_REVALIDATE_SECONDS,
       cacheTags: [campaignTag(slug)],
@@ -326,7 +327,7 @@ export async function listConsumerClaims(
 export function requestConsumerEmailVerification(token: string, locale: string) {
   return fetchApi<{ status: 'sent' | 'verified'; expiresAt?: string }>(
     '/v1/consumer-auth/email-verification',
-    { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({ locale }) },
+    { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({ locale: publicLocale(locale) }) },
   );
 }
 

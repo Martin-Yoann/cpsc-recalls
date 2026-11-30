@@ -43,7 +43,7 @@ const proofNotice='Your draft expired and has been replaced.';
     if(mode==='remove')await p.getByRole('button',{name:'Remove existing.jpg',exact:true}).click();await started;await p.locator('#first-name').fill('EDITED_DURING_ASYNC');release();
     if(mode==='remove')await p.getByText('existing.jpg',{exact:true}).waitFor({state:'hidden'});else await p.getByText('Verified',{exact:true}).waitFor();assert.equal(await p.locator('#first-name').inputValue(),'EDITED_DURING_ASYNC');console.log('PASS '+mode+' preserves concurrent edits');
    }else if(mode==='labels-es'){
-    const labels=await p.locator('input[type=file]').evaluateAll(nodes=>nodes.map(n=>n.parentElement.textContent));assert.equal(labels.length,3);assert.ok(labels.every(x=>x.includes('Añadir')&&!x.includes('ui.')));console.log('PASS Spanish upload labels contain translated category names');
+    const labels=await p.locator('input[type=file]').evaluateAll(nodes=>nodes.map(n=>n.parentElement.textContent));assert.equal(labels.length,3);assert.ok(labels.every(x=>x.includes('Add ')&&!x.includes('ui.')&&!x.includes('Añadir')));console.log('PASS Spanish links use English upload labels while Spanish is paused');
    }else{
     for(const [id,value]of[['first-name','KEEP_THIS_NAME'],['last-name','User'],['email','test@example.invalid'],['address-line1','123 Test Street'],['city','Austin'],['state','TX'],['postal-code','78701']])await p.locator('#'+id).fill(value);
     if(mode==='submit-expired'){await p.clock.install({time:new Date('2100-01-01T00:00:00Z')});}

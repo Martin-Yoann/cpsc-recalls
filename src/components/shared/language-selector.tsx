@@ -1,7 +1,7 @@
 'use client';
 
 import { useI18n } from '@/lib/i18n/provider';
-import { languageNames, locales, type Locale } from '@/lib/i18n/locale';
+import { languageNames, locales, SPANISH_LANGUAGE_ENABLED, type Locale } from '@/lib/i18n/locale';
 import {
   Select,
   SelectContent,
@@ -42,6 +42,7 @@ function LanguageFlag({ locale }: { locale: Locale }) {
 
 export function LanguageSelector() {
   const { locale, setLocale, pending } = useI18n();
+  if (!SPANISH_LANGUAGE_ENABLED) return null;
   return (
     <Select
       value={locale}

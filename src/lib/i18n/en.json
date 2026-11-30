@@ -769,5 +769,6 @@
   "claimDetail.loadFailed": "Your claim details could not be loaded.",
   "auth.sessionChanged": "Your login session changed. Please sign in again.",
   "remedy.unavailable": "No confirmed resolution option is currently available for this recall. Please contact recall support.",
-  "remedy.selectionUnavailable": "Your previous option is not currently available. Choose an available option to continue. Your entered details have been kept."
+  "remedy.selectionUnavailable": "Your previous option is not currently available. Choose an available option to continue. Your entered details have been kept.",
+  "content.englishInstructionsUnavailable": "Approved instructions in English are not available for this task yet. Please contact recall support before proceeding."
 }
