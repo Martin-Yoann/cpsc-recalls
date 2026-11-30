@@ -13,6 +13,7 @@ import type { Remedy } from '@/types';
 import { RemedyType } from '@/types';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+import { isConsumerRemedyAvailable } from '@/lib/remedy-availability';
 
 interface RemedyOptionsProps {
   remedies: Remedy[];
@@ -52,8 +53,8 @@ const DEFAULT_ICON_STYLE = {
 export function RemedyOptions({ remedies, onSelect, busyRemedyId }: RemedyOptionsProps) {
   const { t } = useI18n();
   const [sel, setSel] = useState<string | null>(null);
-
-  const chosen = sel ? remedies.find((r) => r.id === sel) : undefined;
+  const availableRemedies = remedies.filter(isConsumerRemedyAvailable);
+  const chosen = sel ? availableRemedies.find((r) => r.id === sel) : undefined;
 
   return (
     <div className="overflow-hidden rounded-md border border-[#dcdfe6] bg-white">
@@ -68,7 +69,8 @@ export function RemedyOptions({ remedies, onSelect, busyRemedyId }: RemedyOption
       <div className="flex flex-col items-center px-4 py-6 sm:px-5 sm:py-8">
         {/* 两个选项卡片：flex 居中 + 等宽 */}
         <div className="flex w-full max-w-2xl flex-col gap-3 sm:flex-row sm:gap-4">
-          {remedies.map((r) => {
+          {availableRemedies.length === 0 && <p role="status" className="text-sm text-[#606266]">{t('remedy.unavailable')}</p>}
+          {availableRemedies.map((r) => {
             const Icon = ICONS[r.type] || Package;
             const iconStyle = ICON_STYLES[r.type] || DEFAULT_ICON_STYLE;
             const active = sel === r.id;

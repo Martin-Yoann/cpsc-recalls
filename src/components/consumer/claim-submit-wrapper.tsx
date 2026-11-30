@@ -2,6 +2,7 @@
 import { useI18n } from "@/lib/i18n/provider";
 import { message, type MessageInput } from '@/lib/i18n/translate';
 import { problemMessage } from '@/lib/i18n/problem';
+import { isConsumerRemedyAvailable } from '@/lib/remedy-availability';
 
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -356,9 +357,10 @@ export function ClaimSubmitWrapper({ campaign }: Props) {
     };
   }, [campaign.slug, firstProduct, session, bootstrapAttempt]);
 
+  const availableRemedies = useMemo(() => campaign.remedies.filter(isConsumerRemedyAvailable), [campaign.remedies]);
   const selectedRemedy = useMemo(
-    () => campaign.remedies.find((remedy) => remedy.id === session?.remedyCode),
-    [campaign.remedies, session?.remedyCode],
+    () => availableRemedies.find((remedy) => remedy.id === session?.remedyCode),
+    [availableRemedies, session?.remedyCode],
   );
 
   const hasPendingDocuments =
@@ -441,7 +443,7 @@ export function ClaimSubmitWrapper({ campaign }: Props) {
   };
 
   const handleSelect = (remedy: Remedy) => {
-    if (!session) return;
+    if (!session || !isConsumerRemedyAvailable(remedy)) return;
     setPendingRemedyId(remedy.id);
     setProblem(null);
     const nextSession = claimFlowModule.save({
@@ -493,7 +495,7 @@ export function ClaimSubmitWrapper({ campaign }: Props) {
 
   const validateBeforeSubmit = (current: ClaimFlowSession): MessageInput | null => {
     const { form } = current;
-    if (!current.remedyCode) return "ui.please.choose.a.resolution.option.first.9a68ee";
+    if (!availableRemedies.some((remedy) => remedy.id === current.remedyCode)) return "ui.please.choose.a.resolution.option.first.9a68ee";
     if (
       !form.consumer.firstName.trim() ||
       !form.consumer.lastName.trim() ||
@@ -798,9 +800,10 @@ export function ClaimSubmitWrapper({ campaign }: Props) {
   if (!session || !selectedRemedy) {
     return (
       <div className="space-y-4">
+      {session?.remedyCode && !selectedRemedy && <p role="status" className="rounded border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">{t('remedy.selectionUnavailable')}</p>}
       {validationMessage && <p role="status" className="rounded border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">{t(validationMessage)}</p>}
       <RemedyOptions
-        remedies={campaign.remedies}
+        remedies={availableRemedies}
         onSelect={handleSelect}
         busyRemedyId={pendingRemedyId}
       />

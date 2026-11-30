@@ -767,5 +767,7 @@
   "claims.signIn": "Volver a iniciar sesión",
   "evidence.remove": "Eliminar {file}",
   "claimDetail.loadFailed": "No se pudieron cargar los detalles de su solicitud.",
-  "auth.sessionChanged": "Su sesión ha cambiado. Vuelva a iniciar sesión."
+  "auth.sessionChanged": "Su sesión ha cambiado. Vuelva a iniciar sesión.",
+  "remedy.unavailable": "Actualmente no hay una opción de solución confirmada para esta retirada. Póngase en contacto con el equipo de asistencia.",
+  "remedy.selectionUnavailable": "La opción que seleccionó anteriormente no está disponible. Elija una opción disponible para continuar. Se han conservado los datos que introdujo."
 }
