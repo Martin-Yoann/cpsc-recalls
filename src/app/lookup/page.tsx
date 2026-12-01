@@ -3,7 +3,7 @@ import { useI18n } from "@/lib/i18n/provider";
 import { message, type MessageInput } from '@/lib/i18n/translate';
 
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
 
@@ -26,7 +26,11 @@ export default function LookupPage() {
   const [genericError, setGenericError] = useState<MessageInput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSearch = async (caseReference: string, email: string) => {
+  const lastSearch=useRef<{caseReference:string;email:string}|null>(null);
+  const request=useRef({version:0});
+  const handleSearch = useCallback(async (caseReference: string, email: string) => {
+    const current=++request.current.version;
+    lastSearch.current={caseReference,email};
     setIsLoading(true);
     setResult(null);
     setFailure(null);
@@ -35,6 +39,7 @@ export default function LookupPage() {
     try {
       const response = await caseStatusLookup({ caseReference, email });
 
+      if(current!==request.current.version)return;
       if (response.ok) {
         setResult(response.data);
         return;
@@ -51,11 +56,13 @@ export default function LookupPage() {
           : message('error.lookup', { reference: response.error.requestId ?? '—' }),
       );
     } catch {
+      if(current!==request.current.version)return;
       setGenericError("ui.could.not.reach.the.recall.service.please.ba84c6");
     } finally {
-      setIsLoading(false);
+      if(current===request.current.version)setIsLoading(false);
     }
-  };
+  },[]);
+  useEffect(()=>{const epoch=request.current;const refresh=()=>{const query=lastSearch.current;if(query)void handleSearch(query.caseReference,query.email);};window.addEventListener('focus',refresh);return()=>{epoch.version++;window.removeEventListener('focus',refresh);};},[handleSearch]);
 
   return (
     <main className="min-h-[calc(100vh-64px)] bg-slate-50">
@@ -116,7 +123,7 @@ export default function LookupPage() {
             )}
           >
             {result ? (
-              <LookupResult result={result} />
+              <div className="space-y-4"><LookupResult result={result}/><button type="button" className="text-sm underline" onClick={()=>{const query=lastSearch.current;if(query)void handleSearch(query.caseReference,query.email);}}>Refresh current status</button><button type="button" className="ml-4 text-sm underline" onClick={()=>{request.current.version++;lastSearch.current=null;setResult(null);}}>Check another claim</button></div>
             ) : (
               <>
                 <LookupForm

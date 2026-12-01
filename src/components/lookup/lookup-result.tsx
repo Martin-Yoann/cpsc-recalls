@@ -1,4 +1,5 @@
 'use client';
+import {ReplacementProgress} from '@/components/claims/replacement-progress';
 import { useI18n } from "@/lib/i18n/provider";
 
 
@@ -63,6 +64,7 @@ export function LookupResult({ result }: { result: CaseStatusLookupOk }) {
         <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{t(ACTION_MESSAGES[result.publicStatus] ?? result.consumerNextAction)}</p>
       </div>
 
+      <ReplacementProgress replacement={result.replacement}/>
       {/* Whitelisted facts only */}
       <div className="grid sm:grid-cols-2 gap-3">
         <div className="card-surface p-4">

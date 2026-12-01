@@ -85,7 +85,7 @@ export function ClaimsListClient({
                   <span className="font-mono text-sm font-bold text-foreground group-hover:text-brand transition-colors">
                     {claim.claimNumber}
                   </span>
-                  <StatusBadge variant={claim.status} />
+                  {isAuthenticated?<StatusBadge variant={claim.status}/>:<span className="text-xs text-secondary">Saved submission receipt · check current status</span>}
                 </div>
                 <p className="text-sm font-medium text-secondary">
                   {claim.campaignTitle || t("ui.unknown.campaign.8228fd")}

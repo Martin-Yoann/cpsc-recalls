@@ -1,4 +1,4 @@
-import { getConsumerClaim, listConsumerClaims, type ConsumerClaim } from '@/lib/api-client';
+import { caseStatusLookup, getConsumerClaim, listConsumerClaims, type ConsumerClaim } from '@/lib/api-client';
 import { getGuestClaimAccess, listGuestClaimPayloads } from '@/lib/guest-claim-session';
 import type { ClaimLookupPayload } from '@/types/claims';
 
@@ -24,7 +24,10 @@ export async function getClaimDetailForViewer(claimNumber: string, token?: strin
   }
 
   const guest = getGuestClaimAccess(claimNumber);
-  return guest?.payload ?? null;
+  if(!guest?.payload.claim.consumerEmail)return null;
+  const response=await caseStatusLookup({caseReference:claimNumber,email:guest.payload.claim.consumerEmail});
+  if(!response.ok){if(response.status===404)return null;throw Object.assign(new Error('Could not load current claim status'),{problem:{...response.error,status:response.status}});}
+  return {...guest.payload,publicView:response.data};
 }
 
 export function getGuestClaims(): ConsumerClaim[] {

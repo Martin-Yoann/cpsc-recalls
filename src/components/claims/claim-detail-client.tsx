@@ -1,4 +1,6 @@
 'use client';
+import {ReplacementProgress} from './replacement-progress';
+import {LookupResult} from '@/components/lookup/lookup-result';
 import { useI18n } from "@/lib/i18n/provider";
 
 
@@ -25,6 +27,10 @@ export function ClaimDetailClient({ claimNumber, backHref, backLabel }: ClaimDet
   if (isLoading) return null;
   if (user?.token && !user.claimsAccessVerified) return <EmailVerificationGate />;
   if (loading || error) return <ClaimsLoadNotice loading={loading} error={error} retry={retry} title='claimDetail.loadFailed' />;
+  if(!user?.token){
+    if(!detail?.publicView)return <div className="card-surface p-6 space-y-4"><h1 className="text-xl font-semibold">Check your current claim status</h1><p className="text-sm text-secondary">Your saved receipt is a submission record. Verify your case reference and email to see the latest status.</p><Link className="text-brand underline" href={`/lookup?caseReference=${encodeURIComponent(claimNumber)}`}>Verify and check status</Link></div>;
+    return <div className="space-y-4"><LookupResult result={detail.publicView}/><button type="button" onClick={retry} className="text-sm underline">Refresh current status</button></div>;
+  }
   if (!detail) notFound();
 
   const claim = detail.claim;
@@ -111,6 +117,8 @@ export function ClaimDetailClient({ claimNumber, backHref, backLabel }: ClaimDet
         </div>
       </div>
 
+      <ReplacementProgress replacement={claim.replacement}/>
+      <button type="button" onClick={retry} className="text-sm underline">Refresh current status</button>
       {/* Evidence */}
       <div className="card-surface p-6">
         <h2 className="text-base font-bold text-foreground pb-3 border-b border-border mb-4">

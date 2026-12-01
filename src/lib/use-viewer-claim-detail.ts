@@ -28,6 +28,7 @@ export function useViewerClaimDetail(claimNumber: string) {
     });
     return () => { cancelled = true; };
   }, [claimNumber, token, verified, isLoading, owner, attempt]);
+  useEffect(()=>{const refresh=()=>setAttempt(value=>value+1);window.addEventListener('focus',refresh);return()=>window.removeEventListener('focus',refresh);},[]);
   const current = state?.owner === owner ? state : null;
   return { detail: current?.detail ?? null, loading: isLoading || !current || current.loading, error: current?.error ?? null, retry: () => setAttempt((value) => value + 1) };
 }

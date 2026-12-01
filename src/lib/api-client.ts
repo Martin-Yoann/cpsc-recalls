@@ -73,7 +73,9 @@ export type ProductCheckOk = {
 
 export type CampaignView = GetCampaignOk["campaign"];
 export type ProblemDetails = components["schemas"]["ProblemDetails"];
+export type ReplacementPublicView = NonNullable<CaseStatusLookupOk['replacement']>;
 export type ConsumerClaim = {
+  replacement?: ReplacementPublicView | null;
   id: string;
   claimNumber: string;
   caseRef: string;
@@ -99,6 +101,7 @@ export type ConsumerClaim = {
     | "verified"
     | "remedy_issued"
     | "resolved"
+    | "closed"
     | "rejected";
   /** What the review team asked the consumer to provide (set when status is action_required). */
   infoRequest?: string;
@@ -361,6 +364,7 @@ export async function caseStatusLookup(
   body: CaseStatusLookupRequest,
 ): Promise<ApiResult<CaseStatusLookupOk>> {
   return fetchApi<CaseStatusLookupOk>("/v1/case-status-lookups", {
+    cache: "no-store",
     method: "POST",
     body: JSON.stringify(body),
   });

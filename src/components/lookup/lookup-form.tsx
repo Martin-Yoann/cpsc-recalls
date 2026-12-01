@@ -2,7 +2,7 @@
 import { useI18n } from "@/lib/i18n/provider";
 
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Search, Loader2 } from "lucide-react";
 
 // Mirrors the contract pattern ^KOI-[A-Z0-9]{4}-[A-Z0-9]{8}$ (server-side
@@ -17,9 +17,13 @@ interface LookupFormProps {
 
 export function LookupForm({ onSearch, isLoading }: LookupFormProps) {
   const { t } = useI18n();
+  const id=useId();
+  const referenceId=`lookup-case-reference-${id}`;
+  const emailId=`lookup-email-${id}`;
   const [caseReference, setCaseReference] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
+  useEffect(()=>{let active=true;void Promise.resolve().then(()=>{if(!active)return;const value=new URLSearchParams(window.location.search).get('caseReference')?.trim().toUpperCase();if(value&&CASE_REFERENCE_PATTERN.test(value))setCaseReference(value);});return()=>{active=false;};},[]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,12 +47,12 @@ export function LookupForm({ onSearch, isLoading }: LookupFormProps) {
     <form onSubmit={handleSubmit} className="space-y-4 text-left">
       <div>
         <label
-          htmlFor="lookup-case-reference"
+          htmlFor={referenceId}
           className="block text-xs font-semibold text-foreground mb-1.5"
         >
           {t("ui.case.reference.4461c6")}</label>
         <input
-          id="lookup-case-reference"
+          id={referenceId}
           className={inputClass}
           type="text"
           placeholder="KOI-1234-56789012"
@@ -63,12 +67,12 @@ export function LookupForm({ onSearch, isLoading }: LookupFormProps) {
 
       <div>
         <label
-          htmlFor="lookup-email"
+          htmlFor={emailId}
           className="block text-xs font-semibold text-foreground mb-1.5"
         >
           {t("ui.email.address.09ba55")}</label>
         <input
-          id="lookup-email"
+          id={emailId}
           className={inputClass}
           type="email"
           placeholder="you@example.com"

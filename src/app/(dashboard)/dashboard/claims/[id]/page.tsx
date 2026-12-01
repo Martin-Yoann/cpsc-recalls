@@ -1,4 +1,6 @@
 'use client';
+import {ReplacementProgress} from '@/components/claims/replacement-progress';
+import {LookupResult} from '@/components/lookup/lookup-result';
 import { useI18n } from "@/lib/i18n/provider";
 
 
@@ -51,6 +53,10 @@ export default function ClaimDetailPage({
   const { detail, loading, error, retry } = useViewerClaimDetail(id);
   if (user?.token && !user.claimsAccessVerified) return <EmailVerificationGate />;
   if (loading || error) return <ClaimsLoadNotice loading={loading} error={error} retry={retry} title='claimDetail.loadFailed' />;
+  if(!user?.token){
+    if(detail?.publicView)return <div className="space-y-4"><LookupResult result={detail.publicView}/><button type="button" onClick={retry} className="text-sm underline">Refresh current status</button></div>;
+    return <Link href={`/lookup?caseReference=${encodeURIComponent(id)}`} className="text-sm underline">Verify and check current status</Link>;
+  }
   if (!detail) notFound();
   const claim = detail.claim;
 
@@ -80,7 +86,7 @@ export default function ClaimDetailPage({
         </div>
         <p className="text-sm text-text-secondary">
           {t("ui.submitted.2e0035")}{" "}{new Date(claim.submittedAt).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
-          {claim.resolutionDate && ` · Resolved ${new Date(claim.resolutionDate).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}`}
+          {claim.status === 'resolved' && claim.resolutionDate && ` · Resolved ${new Date(claim.resolutionDate).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}`}
         </p>
       </div>
 
@@ -107,7 +113,7 @@ export default function ClaimDetailPage({
       )}
 
       {/* Progress Pipeline */}
-      {!isRejected && (
+      {!isRejected && claim.status !== 'closed' && (
         <Card>
           <CardHeader><CardTitle className="text-base">{t("ui.processing.status.54c108")}</CardTitle></CardHeader>
           <CardContent>
@@ -206,6 +212,8 @@ export default function ClaimDetailPage({
         </Card>
       </div>
 
+      <ReplacementProgress replacement={claim.replacement}/>
+      <button type="button" onClick={retry} className="text-sm underline">Refresh current status</button>
       {/* Evidence */}
       <Card>
         <CardHeader><CardTitle className="text-base">{t("ui.submitted.evidence.338ccb")}{claim.evidenceCount} {t("ui.file.971c41")}{" "}{t(claim.evidenceCount !== 1 ? 's' : '')})</CardTitle></CardHeader>
@@ -225,7 +233,7 @@ export default function ClaimDetailPage({
       </Card>
 
       {/* Estimated Resolution */}
-      {!isRejected && !isActionRequired && claim.status !== 'resolved' && (
+      {!isRejected && !isActionRequired && !claim.replacement && claim.status !== 'resolved' && claim.status !== 'closed' && (
         <div className="rounded-md border border-brand-teal/20 bg-brand-teal/5 p-5 flex items-center gap-4">
           <Clock className="h-6 w-6 text-brand-teal shrink-0" />
           <div>
