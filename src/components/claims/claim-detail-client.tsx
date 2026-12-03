@@ -1,5 +1,6 @@
 'use client';
 import {ReplacementProgress} from './replacement-progress';
+import { ClaimMilestones } from './claim-milestones';
 import {LookupResult} from '@/components/lookup/lookup-result';
 import { useI18n } from "@/lib/i18n/provider";
 
@@ -117,6 +118,7 @@ export function ClaimDetailClient({ claimNumber, backHref, backLabel }: ClaimDet
         </div>
       </div>
 
+      <ClaimMilestones claim={claim}/>
       <ReplacementProgress replacement={claim.replacement}/>
       <button type="button" onClick={retry} className="text-sm underline">Refresh current status</button>
       {/* Evidence */}

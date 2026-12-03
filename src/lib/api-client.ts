@@ -108,7 +108,10 @@ export type ConsumerClaim = {
   evidenceCount: number;
   submittedAt: string;
   updatedAt: string;
+  /** Compatibility alias for an evidenced case closure, never a shipment date. */
   resolutionDate?: string;
+  caseClosedAt?: string;
+  fulfillmentCompletedAt?: string;
 };
 
 // ── Runtime ──

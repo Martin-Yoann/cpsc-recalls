@@ -771,5 +771,10 @@
   "remedy.unavailable": "No confirmed resolution option is currently available for this recall. Please contact recall support.",
   "remedy.selectionUnavailable": "Your previous option is not currently available. Choose an available option to continue. Your entered details have been kept.",
   "content.englishInstructionsUnavailable": "Approved instructions in English are not available for this task yet. Please contact recall support before proceeding.",
-  "banner.close": "Close announcement"
+  "banner.close": "Close announcement",
+  "claims.milestones": "Claim milestones",
+  "claims.milestone.shipped": "Replacement shipped",
+  "claims.milestone.closed": "Case closed",
+  "claims.milestone.refundCompleted": "Refund completed",
+  "claims.milestone.replacementCompleted": "Replacement fulfillment completed"
 }

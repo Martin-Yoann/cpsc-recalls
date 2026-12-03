@@ -1,5 +1,6 @@
 'use client';
 import {ReplacementProgress} from '@/components/claims/replacement-progress';
+import { ClaimMilestones } from '@/components/claims/claim-milestones';
 import {LookupResult} from '@/components/lookup/lookup-result';
 import { useI18n } from "@/lib/i18n/provider";
 
@@ -37,7 +38,7 @@ const PIPELINE_STAGES = [
   { status: ClaimStatus.UNDER_REVIEW, label: "ui.under.review.18afed", icon: Clock },
   { status: ClaimStatus.VERIFIED, label: "ui.verified.aed3b8", icon: Check },
   { status: ClaimStatus.REMEDY_ISSUED, label: "ui.remedy.issued.c74da1", icon: Package },
-  { status: ClaimStatus.RESOLVED, label: "ui.resolved.d999ae", icon: ShieldCheck },
+  { status: ClaimStatus.RESOLVED, label: "claims.milestone.closed", icon: ShieldCheck },
 ];
 
 const STATUS_ORDER = [ClaimStatus.SUBMITTED, ClaimStatus.UNDER_REVIEW, ClaimStatus.VERIFIED, ClaimStatus.REMEDY_ISSUED, ClaimStatus.RESOLVED];
@@ -86,7 +87,6 @@ export default function ClaimDetailPage({
         </div>
         <p className="text-sm text-text-secondary">
           {t("ui.submitted.2e0035")}{" "}{new Date(claim.submittedAt).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
-          {claim.status === 'resolved' && claim.resolutionDate && ` · Resolved ${new Date(claim.resolutionDate).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}`}
         </p>
       </div>
 
@@ -212,6 +212,7 @@ export default function ClaimDetailPage({
         </Card>
       </div>
 
+      <ClaimMilestones claim={claim}/>
       <ReplacementProgress replacement={claim.replacement}/>
       <button type="button" onClick={retry} className="text-sm underline">Refresh current status</button>
       {/* Evidence */}
@@ -233,7 +234,7 @@ export default function ClaimDetailPage({
       </Card>
 
       {/* Estimated Resolution */}
-      {!isRejected && !isActionRequired && !claim.replacement && claim.status !== 'resolved' && claim.status !== 'closed' && (
+      {!isRejected && !isActionRequired && !claim.replacement && !claim.fulfillmentCompletedAt && claim.status !== 'resolved' && claim.status !== 'closed' && (
         <div className="rounded-md border border-brand-teal/20 bg-brand-teal/5 p-5 flex items-center gap-4">
           <Clock className="h-6 w-6 text-brand-teal shrink-0" />
           <div>

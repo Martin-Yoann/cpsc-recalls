@@ -5,6 +5,7 @@ import { useI18n } from "@/lib/i18n/provider";
 import Link from 'next/link';
 import { useViewerClaims } from '@/lib/use-viewer-claims';
 import { ClaimsLoadNotice } from '@/components/claims/claims-load-notice';
+import { ClaimMilestones } from '@/components/claims/claim-milestones';
 import { ArrowRight, ClipboardList, LockKeyhole, Search, UserRoundPlus } from 'lucide-react';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { useAuth } from '@/lib/auth-context';
@@ -93,9 +94,7 @@ export function ClaimsListClient({
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary">
                   <span>{t("ui.submitted.100a58")}{" "}{new Date(claim.submittedAt).toLocaleDateString(locale)}</span>
                   <span>{t("ui.evidence.3ef354")}{" "}{claim.evidenceCount} {t("ui.file.971c41")}{" "}{t(claim.evidenceCount !== 1 ? 's' : '')}</span>
-                  {claim.resolutionDate && (
-                    <span>{t("ui.resolved.5a8b9c")}{" "}{new Date(claim.resolutionDate).toLocaleDateString(locale)}</span>
-                  )}
+                  {isAuthenticated && <ClaimMilestones claim={claim} compact />}
                 </div>
               </div>
               <ArrowRight className="h-5 w-5 shrink-0 text-secondary group-hover:text-brand transition-colors" />

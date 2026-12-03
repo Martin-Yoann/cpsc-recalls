@@ -771,5 +771,10 @@
   "remedy.unavailable": "Actualmente no hay una opción de solución confirmada para esta retirada. Póngase en contacto con el equipo de asistencia.",
   "remedy.selectionUnavailable": "La opción que seleccionó anteriormente no está disponible. Elija una opción disponible para continuar. Se han conservado los datos que introdujo.",
   "content.englishInstructionsUnavailable": "Las instrucciones aprobadas en inglés aún no están disponibles para esta tarea. Póngase en contacto con el equipo de asistencia antes de continuar.",
-  "banner.close": "Cerrar anuncio"
+  "banner.close": "Cerrar anuncio",
+  "claims.milestones": "Fechas de la solicitud",
+  "claims.milestone.shipped": "Reemplazo enviado",
+  "claims.milestone.closed": "Caso cerrado",
+  "claims.milestone.refundCompleted": "Reembolso completado",
+  "claims.milestone.replacementCompleted": "Entrega del reemplazo gestionada"
 }
