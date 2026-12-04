@@ -4,6 +4,7 @@ import { useI18n } from "@/lib/i18n/provider";
 
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { CustomerSupportContact } from "./customer-support-contact";
 
 const FOOTER_LINKS = [
   { label: "nav.home", href: "/" },
@@ -38,6 +39,7 @@ export function Footer() {
               {t("ui.for.recall.assistance.use.the.contact.details.ffc6e6")}</p>
             <Link href="/#active-recalls" className="inline-flex text-sm underline underline-offset-4">
               {t("ui.find.recall.contact.information.c16fc8")}</Link>
+            <CustomerSupportContact />
           </div>
 
           {/* Platform */}

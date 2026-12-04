@@ -8,7 +8,7 @@ import { DEMO_MODE } from "@/lib/demo-mode";
 import { FAQGrid, FAQCTA } from "@/components/consumer/faq-grid";
 import { getCampaignBySlug } from "@/data/mock-recalls";
 import { RecallCheckCard } from "@/components/consumer/recall-check-card";
-import { RecallSupport } from "@/components/consumer/recall-support";
+import { CustomerSupportContact } from "@/components/shared/customer-support-contact";
 import { ContentLanguageNotice } from '@/components/consumer/content-language-notice';
 
 /**
@@ -232,7 +232,7 @@ export default async function LandingPage() {
             {campaign && (
               <div className="card-surface mt-4 p-6">
                 <h3 className="mb-3 text-base font-semibold">{t("ui.recall.assistance.83aa6d")}</h3>
-                <RecallSupport support={campaign.support} />
+                <CustomerSupportContact />
               </div>
             )}
           </div>

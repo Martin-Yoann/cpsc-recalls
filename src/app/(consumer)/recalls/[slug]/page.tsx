@@ -16,7 +16,7 @@ import Link from 'next/link';
 import { fetchCampaign } from '@/lib/api-adapter';
 import { ClaimSubmitWrapper } from '@/components/consumer/claim-submit-wrapper';
 import { StatusBadge } from '@/components/shared/status-badge';
-import { RecallSupport } from '@/components/consumer/recall-support';
+import { CustomerSupportContact } from "@/components/shared/customer-support-contact";
 import { ContentLanguageNotice } from '@/components/consumer/content-language-notice';
 import { RiskLevel } from '@/types';
 
@@ -313,7 +313,7 @@ export default async function RecallPage({ params }: RecallPageProps) {
           {/* Right sidebar */}
           <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
             <SideCard title={t("ui.need.help.8a3838")} icon={HelpCircle}>
-              <RecallSupport support={campaign.support} />
+              <CustomerSupportContact />
 
               <div className="mt-5">
                 <p className="label-eyebrow mb-3">{t("ui.what.to.expect.84fa9a")}</p>

@@ -776,5 +776,8 @@
   "claims.milestone.shipped": "Replacement shipped",
   "claims.milestone.closed": "Case closed",
   "claims.milestone.refundCompleted": "Refund completed",
-  "claims.milestone.replacementCompleted": "Replacement fulfillment completed"
+  "claims.milestone.replacementCompleted": "Replacement fulfillment completed",
+  "support.tollFree": "Toll-free:",
+  "support.days": "Monday–Friday",
+  "support.hours": "9:00 a.m.–5:00 p.m. U.S. Central Time (CT)"
 }
